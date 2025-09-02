@@ -4,14 +4,13 @@ import time
 class Downloader:
     def download(self, url_to_download: str):
         probe = ffmpeg.probe(url_to_download)
-        duration = float(probe['format']['duration'])
+        duration = float(probe["format"]["duration"])
 
         start = time.time()
         (
             ffmpeg
             .input(url_to_download)
-            .filter('scale', 640, 480)
-            .output("out.mp4", codec="h264")
+            .output("out.mp4", vf="scale=-1:480", vcodec="libx264", acodec="mp3")
             .overwrite_output()
             .run()
         )
